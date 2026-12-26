@@ -1,6 +1,6 @@
 # kubectl
 
-Looks at a Kubernetes cluster from a cell of [cellsh](https://github.com/cellsh/cellsh), with the
+Looks at a Kubernetes cluster from a cell of [cellsh](https://github.com/styrops/cellsh), with the
 commands of the usual `kubectl`. It is **read-only**: a command that could change the cluster is an
 error, and nothing is sent.
 
