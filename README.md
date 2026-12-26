@@ -53,10 +53,14 @@ You need a cell, here called `work`. All of this is done outside of it.
 
    and let it count with `cellsh rules apply work`. Leave out `local` if the address is public.
 
-3. Install kubectl. `make package` builds it, which expects the `cellsh` repository beside this one,
-   and prints the line to use. cellsh shows its rules and asks.
+3. Install kubectl. `make package` builds it, which expects the `cellsh` repository beside this one, and
+   prints the line to use, such as:
 
-4. Say in the cell where the cluster is, in `~/.kube/config`. It is a usual kubeconfig without `users`:
+       cellsh install work bin/kubectl-0.0.1.bank --publisher e2c5…
+
+   cellsh shows the rules that come with it and asks. In a script, `--rules` says yes to them.
+
+4. Say in the cell where the cluster is, in the file `/.kube/config`. It is a usual kubeconfig without `users`:
 
        clusters:
        - name: main
@@ -69,7 +73,25 @@ You need a cell, here called `work`. All of this is done outside of it.
            namespace: default
        current-context: main
 
+5. Try it:
+
+       cellsh work -c 'kubectl get pods'
+
+   If something is refused, `cellsh log work --stopped` says why.
+
 `cellsh log work` shows all that was sent, and what was stopped.
+
+## In another cell too
+
+The package and the login are there already, so a second cell, here called `other`, needs less:
+
+1. Copy the lines from step 2 above, from `common.rules` of the first cell to that of the second, and run
+   `cellsh rules apply other`. This comes first, since the rules of kubectl speak of `cluster`.
+2. Install the package, with the same line as before but the name of the other cell. If the line is
+   gone, `cellsh bank show bin/kubectl-0.0.1.bank` shows the publisher.
+3. Copy the file that says where the cluster is. It has no login in it:
+
+       cellsh work -c 'cat /.kube/config' | cellsh other -c 'mkdir -p /.kube; cat > /.kube/config'
 
 ## What it can do
 
