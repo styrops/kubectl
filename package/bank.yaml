@@ -1,0 +1,6 @@
+okb_version: "0.4"
+id: kubectl
+name: kubectl
+description: Looks at a Kubernetes cluster and changes nothing.
+type: app
+license: MIT

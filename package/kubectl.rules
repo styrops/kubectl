@@ -1,0 +1,98 @@
+# What kubectl may ask a cluster. The address is the site `cluster` in common.rules.
+#
+# All of it is GET. There are no rules for secrets, and none for exec, attach, port-forward
+# and proxy, which can change something although they can be asked for with GET.
+
+type core "pods" or "services" or "endpoints" or "events" or "nodes" or "namespaces" or "configmaps" or "persistentvolumes" or "persistentvolumeclaims" or "replicationcontrollers" or "resourcequotas" or "limitranges" or "serviceaccounts" or "podtemplates" or "componentstatuses"
+
+allow GET cluster /version
+
+# Which kinds of objects there are.
+allow GET cluster /api
+allow GET cluster /apis
+
+allow GET cluster /api/v1/{resource}
+  resource core
+  query
+    labelSelector optional text up to 500
+    fieldSelector optional text up to 500
+    limit optional whole number 1 to 500
+    continue optional text up to 4000
+    includeObject optional "Object"
+    watch optional "true"
+    resourceVersion optional text up to 40 like [0-9]*
+
+allow GET cluster /api/v1/{resource}/{name}
+  resource "nodes" or "namespaces" or "persistentvolumes" or "componentstatuses"
+  name text up to 253 like [A-Za-z0-9:._-]+
+
+allow GET cluster /api/v1/namespaces/{namespace}/{resource}
+  namespace text up to 63 like [a-z0-9-]+
+  resource core
+  query
+    labelSelector optional text up to 500
+    fieldSelector optional text up to 500
+    limit optional whole number 1 to 500
+    continue optional text up to 4000
+    includeObject optional "Object"
+    watch optional "true"
+    resourceVersion optional text up to 40 like [0-9]*
+
+allow GET cluster /api/v1/namespaces/{namespace}/{resource}/{name}
+  namespace text up to 63 like [a-z0-9-]+
+  resource core
+  name text up to 253 like [A-Za-z0-9:._-]+
+
+allow GET cluster /api/v1/namespaces/{namespace}/pods/{name}/log
+  namespace text up to 63 like [a-z0-9-]+
+  name text up to 253 like [A-Za-z0-9:._-]+
+  query
+    container optional text up to 63
+    follow optional "true"
+    previous optional "true"
+    timestamps optional "true"
+    tailLines optional whole number at least 0
+    limitBytes optional whole number at least 1
+    sinceSeconds optional whole number at least 1
+    sinceTime optional text up to 40
+
+# All other groups, such as apps and batch, and those that were added to the cluster.
+allow GET cluster /apis/{group}/{version}/{resource}
+  group text up to 253 like [a-z0-9.-]+
+  version text up to 30 like v[0-9][a-z0-9]*
+  resource text up to 100 like [a-z0-9]+
+  query
+    labelSelector optional text up to 500
+    fieldSelector optional text up to 500
+    limit optional whole number 1 to 500
+    continue optional text up to 4000
+    includeObject optional "Object"
+    watch optional "true"
+    resourceVersion optional text up to 40 like [0-9]*
+
+allow GET cluster /apis/{group}/{version}/{resource}/{name}
+  group text up to 253 like [a-z0-9.-]+
+  version text up to 30 like v[0-9][a-z0-9]*
+  resource text up to 100 like [a-z0-9]+
+  name text up to 253 like [A-Za-z0-9:._-]+
+
+allow GET cluster /apis/{group}/{version}/namespaces/{namespace}/{resource}
+  group text up to 253 like [a-z0-9.-]+
+  version text up to 30 like v[0-9][a-z0-9]*
+  namespace text up to 63 like [a-z0-9-]+
+  resource text up to 100 like [a-z0-9]+
+  query
+    labelSelector optional text up to 500
+    fieldSelector optional text up to 500
+    limit optional whole number 1 to 500
+    continue optional text up to 4000
+    includeObject optional "Object"
+    watch optional "true"
+    resourceVersion optional text up to 40 like [0-9]*
+
+allow GET cluster /apis/{group}/{version}/namespaces/{namespace}/{resource}/{name}
+  group text up to 253 like [a-z0-9.-]+
+  version text up to 30 like v[0-9][a-z0-9]*
+  namespace text up to 63 like [a-z0-9-]+
+  resource text up to 100 like [a-z0-9]+
+  name text up to 253 like [A-Za-z0-9:._-]+

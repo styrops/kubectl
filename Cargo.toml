@@ -1,0 +1,23 @@
+[package]
+name = "kubectl"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+description = "Looks at a Kubernetes cluster from a cell of cellsh, and changes nothing"
+
+[dependencies]
+# Nothing here can open a connection. Requests go out through the membrane.
+cellsh-cell = { path = "../cellsh/sdk/cell" }
+serde = "1"
+serde_json = "1"
+serde_yaml_ng = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
