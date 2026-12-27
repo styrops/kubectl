@@ -29,6 +29,9 @@ kubectl refuses `--token` and the like, and a kubeconfig that has a login in it.
 
 ## Start
 
+With cellsh from [`dists`](https://github.com/styrops/dists), kubectl is in each cell already. Then
+`cellsh rules add work kubectl` takes the place of step 3.
+
 You need a cell, here called `work`. All of this is done outside of it.
 
 1. Give the login to cellsh. If your kubeconfig has a certificate, this takes it from there, in
